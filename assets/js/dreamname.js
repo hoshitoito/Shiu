@@ -76,3 +76,29 @@
     applyNames();
   });
 })();
+
+// 年齢確認（age_gate: true の話）
+document.addEventListener("DOMContentLoaded", function () {
+  var gate = document.querySelector("[data-gate]");
+  var body = document.querySelector("[data-gated]");
+  if (!gate || !body) return;
+  var KEY = "shiu-age-ok";
+  function open() {
+    gate.hidden = true;
+    gate.style.display = "none";
+    body.hidden = false;
+  }
+  try { if (sessionStorage.getItem(KEY) === "1") { open(); return; } } catch (e) {}
+  var input = gate.querySelector(".age-gate-input");
+  var err = gate.querySelector(".age-gate-error");
+  function check() {
+    if (input.value.trim().toLowerCase() === "yes") {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      open();
+    } else {
+      err.hidden = false;
+    }
+  }
+  gate.querySelector(".age-gate-btn").addEventListener("click", check);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+});

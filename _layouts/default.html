@@ -11,7 +11,7 @@
 {%- elsif page.collection == "chapters" -%}{%- assign theme_work = site.works | where: "key", page.work | first -%}{%- endif -%}
 {%- if theme_work and theme_work.custom_css and theme_work.custom_css != "" %}
 <style>
-{{ theme_work.custom_css }}
+{{ theme_work.custom_css | replace: "__BG_IMAGE__", theme_work.bg_image }}
 </style>
 {%- assign themed = true -%}
 {%- else %}

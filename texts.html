@@ -39,4 +39,8 @@ permalink: /texts/
 <div class="section">
 <h2>OLD</h2>
 <p>{{ site.data.site.old_text | newline_to_br }}</p>
+{% assign olds = works | where: "category", "old" %}
+{% if olds.size > 0 %}<br>
+{% for w in olds %}<span class="work-line"><strong><a href="{{ w.url | relative_url }}">{{ w.title }}</a></strong>{% if w.note %}<span class="work-note"> ::{{ w.note }}</span>{% endif %}</span>
+{% endfor %}{% endif %}
 </div>

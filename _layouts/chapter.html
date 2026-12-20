@@ -3,28 +3,42 @@ layout: default
 ---
 {% assign work = site.works | where: "key", page.work | first %}
 {% assign chapters = site.chapters | where: "work", page.work | sort: "no" %}
+{% if page.series %}{% assign chapters = chapters | where: "series", page.series %}{% endif %}
 {% assign default_name = work.default_name | default: site.default_dream_name %}
 {% if work.category != "long" %}{% assign default_name = site.default_dream_name %}{% endif %}
 {% for c in chapters %}{% if c.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
 {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
 {% if work.custom_css and work.custom_css != "" %}
-{%- comment -%} 作品専用デザインの本文（クラス名：wrp / text / ft） {%- endcomment -%}
-<div class="wrp">
-<h2>「{{ page.title }}」{% if page.subtitle %}<br><small>{{ page.subtitle }}</small>{% endif %}</h2>
-<div class="text novel-body" data-default-name="{{ default_name | escape }}">
+{%- comment -%} 作品専用デザインの本文（クラス名：wrap/wrp, main, h2.title, .subtitle, .text, .ft/.text-footer） {%- endcomment -%}
+<div class="wrap wrp">
+<main>
+<h2 class="title">{{ page.title }}</h2>
+{% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+{% if page.age_gate %}<div class="age-gate" data-gate style="text-align:center;margin:40px auto">
+<p class="age-gate-msg">{{ page.age_gate_message | default: "18歳以上のみ<br>成人済の方は yes と入力してください" }}</p>
+<input type="text" class="age-gate-input" placeholder="yes" autocomplete="off"><button type="button" class="age-gate-btn">入室</button>
+<p class="age-gate-error" hidden>入力が違います</p>
+</div>{% endif %}
+<div class="text novel-body"{% if page.age_gate %} hidden data-gated{% endif %} data-default-name="{{ default_name | escape }}">
 {{ content | strip | newline_to_br }}
 </div>
-<div class="ft">
-{% if idx > 0 %}<a href="{{ chapters[prev_i].url | relative_url }}">&laquo; prev</a>{% endif %}
-<a href="{{ work.url | relative_url }}">目次</a>
-{% if next_i < chapters.size %}<a href="{{ chapters[next_i].url | relative_url }}">next &raquo;</a>{% endif %}
+<div class="ft text-footer">
+<div class="back" style="display:inline-block">{% if idx > 0 %}<a href="{{ chapters[prev_i].url | relative_url }}">&laquo; prev</a>{% endif %}</div>
+<a href="{{ work.url | relative_url }}" style="white-space:nowrap;flex-shrink:0">目次</a>
+<div class="page" style="display:inline-block">{% if next_i < chapters.size %}<a href="{{ chapters[next_i].url | relative_url }}">next &raquo;</a>{% endif %}</div>
 </div>
+</main>
 </div>
 {% else %}
 <div class="section novel">
 <p class="novel-title"><a href="{{ work.url | relative_url }}"><strong>{{ work.title }}</strong></a></p>
 <h2 class="novel-title">{{ page.title }}{% if page.subtitle %}<br><span class="small">{{ page.subtitle }}</span>{% endif %}</h2>
-<div class="novel-body" data-default-name="{{ default_name | escape }}">
+{% if page.age_gate %}<div class="age-gate" data-gate style="text-align:center;margin:40px auto">
+<p class="age-gate-msg">{{ page.age_gate_message | default: "18歳以上のみ<br>成人済の方は yes と入力してください" }}</p>
+<input type="text" class="age-gate-input" placeholder="yes" autocomplete="off"><button type="button" class="age-gate-btn">入室</button>
+<p class="age-gate-error" hidden>入力が違います</p>
+</div>{% endif %}
+<div class="novel-body"{% if page.age_gate %} hidden data-gated{% endif %} data-default-name="{{ default_name | escape }}">
 {{ content | strip | newline_to_br }}
 </div>
 <div class="pager">

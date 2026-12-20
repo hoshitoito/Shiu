@@ -1,8 +1,8 @@
 ---
 work: watashinokamisama
 no: 1
-title: い
-subtitle: 雷塵・忍・嵐の予感
+title: "い"
+subtitle: "雷塵・忍・嵐の予感"
 ---
 「ぐあっ！」
 「ッ佐助！」

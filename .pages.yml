@@ -45,6 +45,14 @@ content:
         label: 本文
         type: text
         description: 改行と空行はそのまま表示されます。名前を変換したい箇所には ##NAME1## と書いてください
+      - name: series
+        label: シリーズ（任意）
+        type: string
+        description: 同じ作品の中で「前へ・次へ」を分けたいときに同じ文字を入れます（例：固定主の hanzo）
+      - name: age_gate
+        label: 年齢確認を付ける
+        type: boolean
+        description: オンにすると、「yes」と入力するまで本文が表示されません（簡易的な確認です）
 
   - name: works
     label: 作品
@@ -76,6 +84,7 @@ content:
           values:
             - { value: long, label: Long }
             - { value: short, label: short }
+            - { value: old, label: OLD }
       - name: genre
         label: ジャンル
         type: string
@@ -99,12 +108,23 @@ content:
       - name: header_image
         label: 見出し画像（任意）
         type: image
+        description: 目次HTMLの中では __HEADER_IMAGE__ と書いた場所に入ります
+      - name: bg_image
+        label: 背景画像（任意・作品専用CSS用）
+        type: image
+        description: 作品専用CSSの中で url(__BG_IMAGE__) と書いた場所に入ります
       - name: custom_css
         label: 作品専用CSS（任意・Longのみ）
         type: code
         description: 書いた場合、この作品の目次と全話は共通デザインの代わりにこのCSSで表示されます。使えるクラス：目次 .wrp .sec .ft／本文 .wrp .text .ft／名前 .dn
         options:
           language: css
+      - name: toc_html
+        label: 目次HTML（任意）
+        type: code
+        description: 書いた場合、目次ページは自動の一覧の代わりにこのHTMLを表示します。各話へのリンクは /Shiu/texts/作品ID-話数/ です（例：/Shiu/texts/margaret-03/）
+        options:
+          language: html
 
   - name: memos
     label: MEMO

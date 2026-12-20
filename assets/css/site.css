@@ -499,3 +499,27 @@ margin-top: 10px;
 padding-left: 10px;
 border-left: 1px solid rgba(255,255,255,0.3);
 }
+
+/* 年齢確認 */
+.age-gate{
+text-align: center;
+margin: 40px auto;
+max-width: 260px;
+}
+
+.age-gate input{
+margin: 10px 0;
+text-align: center;
+}
+
+.age-gate button{
+-webkit-appearance: none;
+appearance: none;
+border: none;
+border-radius: 0;
+background-color: #C8EB85;
+color: #000;
+font-size: 12px;
+padding: 0 12px;
+cursor: pointer;
+}

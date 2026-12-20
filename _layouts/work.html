@@ -2,7 +2,11 @@
 layout: default
 ---
 {% assign chapters = site.chapters | where: "work", page.key | sort: "no" %}
-{% if page.custom_css and page.custom_css != "" %}
+{% if page.toc_html and page.toc_html != "" %}
+{%- comment -%} 目次HTMLが書かれている作品は、それをそのまま表示 {%- endcomment -%}
+{{ page.toc_html | replace: "__HEADER_IMAGE__", page.header_image }}
+<div class="ft back-links" style="text-align:center">名前変換は <a href="{{ '/texts/' | relative_url }}">TEXTS</a> にて ／ <a href="{{ '/' | relative_url }}">TOP</a></div>
+{% elsif page.custom_css and page.custom_css != "" %}
 {%- comment -%} 作品専用デザインの目次（クラス名：wrp / sec / ft） {%- endcomment -%}
 <div class="wrp">
 <h1>{{ page.title }}</h1>
