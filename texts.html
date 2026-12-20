@@ -1,0 +1,42 @@
+---
+layout: default
+title: TEXTS
+permalink: /texts/
+---
+<div class="section">
+<h2>TEXTS</h2>
+<h3>name</h3>
+<p class="small">ここで入力した名前がすべての作品に反映されます。<br>未入力の場合は作品ごとの名前で表示されます。</p>
+<div class="dream-form">
+<input id="dream-name" type="text" placeholder="名前を入力" maxlength="20">
+<button type="button" id="dream-save">決定</button><button type="button" id="dream-clear">リセット</button>
+<p id="dream-status" class="small"></p>
+<p id="dream-current" class="small dream-current"></p>
+</div>
+</div>
+
+{% assign works = site.works | sort: "order" %}
+{% assign sections = "long,short" | split: "," %}
+{% for cat in sections %}
+<div class="section">
+<h2>{% if cat == "long" %}Long{% else %}short{% endif %}</h2>
+{% assign list = works | where: "category", cat %}
+{% assign last_genre = "" %}
+{% for w in list %}
+{% if w.genre != last_genre %}<p class="genre">{{ w.genre }}</p>{% assign last_genre = w.genre %}{% endif %}
+{% assign chs = site.chapters | where: "work", w.key | sort: "no" %}
+<span class="work-line">
+{% if cat == "short" %}{% if w.note %}<span class="work-note">{{ w.note }} </span>{% endif %}{% endif %}
+{% if chs.size == 0 %}{{ w.title }} <span class="small">（準備中）</span>
+{% elsif cat == "short" and chs.size == 1 %}<strong><a href="{{ chs[0].url | relative_url }}">{{ w.title }}</a></strong>
+{% else %}<strong><a href="{{ w.url | relative_url }}">{{ w.title }}</a></strong>{% endif %}
+{% if cat == "long" %}{% if w.note %}<span class="work-note"> ::{{ w.note }}</span>{% endif %}{% endif %}
+</span>
+{% endfor %}
+</div>
+{% endfor %}
+
+<div class="section">
+<h2>OLD</h2>
+<p>{{ site.data.site.old_text | newline_to_br }}</p>
+</div>

@@ -1,0 +1,156 @@
+media:
+  input: assets/img
+  output: /Shiu/assets/img
+
+# Pages CMS の設定（編集画面に出す項目）
+content:
+  - name: chapters
+    label: 本文（各話）
+    type: collection
+    path: _chapters
+    filename: '{work}-{no}.md'
+    view:
+      fields: [title, work, no]
+      primary: title
+      sort: [work, no]
+      default: { sort: work, order: asc }
+      search: [title, work]
+    create:
+      label: 新しい話を追加
+    fields:
+      - name: work
+        label: 作品
+        type: reference
+        required: true
+        options:
+          collection: works
+          value: '{key}'
+          label: '{title}'
+          search: title
+      - name: no
+        label: 話数（並び順）
+        type: number
+        required: true
+        description: 1, 2, 3…の順に目次と「前へ・次へ」が並びます
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+        description: 目次に出る名前（例：01-私の上司はちゃらんぽらん）
+      - name: subtitle
+        label: サブタイトル（任意）
+        type: string
+        description: 目次でタイトルの下に小さく出ます（例：雷塵・忍・嵐の予感）
+      - name: body
+        label: 本文
+        type: text
+        description: 改行と空行はそのまま表示されます。名前を変換したい箇所には ##NAME1## と書いてください
+
+  - name: works
+    label: 作品
+    type: collection
+    path: _works
+    filename: '{key}.md'
+    view:
+      fields: [title, category, genre]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    create:
+      label: 新しい作品を追加
+    fields:
+      - name: title
+        label: 作品名
+        type: string
+        required: true
+      - name: key
+        label: 作品ID
+        type: string
+        required: true
+        description: 半角英数字とハイフンのみ（例：margaret）。URLになります。作成後は変えないでください
+      - name: category
+        label: 区分
+        type: select
+        required: true
+        options:
+          values:
+            - { value: long, label: Long }
+            - { value: short, label: short }
+      - name: genre
+        label: ジャンル
+        type: string
+        description: 一覧での見出し（例：FF15）
+      - name: note
+        label: 説明
+        type: string
+        description: Longは作品名の後ろ、shortは作品名の前に出ます（例：グラディオ或いはディーノ（完））
+      - name: default_name
+        label: デフォルトの名前（Longのみ）
+        type: string
+        description: 読者が名前を入力していないときに表示する名前。shortは常に「ナナシ」になります
+      - name: order
+        label: 並び順
+        type: number
+        description: 小さい数字ほど上に表示されます
+      - name: description
+        label: 目次ページの紹介文
+        type: text
+        description: 改行はそのまま表示されます。HTMLタグも使えます
+      - name: header_image
+        label: 見出し画像（任意）
+        type: image
+      - name: custom_css
+        label: 作品専用CSS（任意・Longのみ）
+        type: code
+        description: 書いた場合、この作品の目次と全話は共通デザインの代わりにこのCSSで表示されます。使えるクラス：目次 .wrp .sec .ft／本文 .wrp .text .ft／名前 .dn
+        options:
+          language: css
+
+  - name: memos
+    label: MEMO
+    type: collection
+    path: _memos
+    filename: '{year}-{month}-{day}-{hour}{minute}.md'
+    view:
+      fields: [date]
+      primary: date
+      default: { sort: date, order: desc }
+    create:
+      label: MEMOを書く
+    fields:
+      - name: date
+        label: 日付
+        type: date
+        required: true
+      - name: body
+        label: 本文
+        type: text
+
+  - name: site
+    label: サイト設定（TOP・README・更新履歴・OLD）
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: catchcopy
+        label: キャッチコピー
+        type: string
+      - name: top_text
+        label: TOPの紹介文
+        type: text
+      - name: updates
+        label: 更新履歴（上から新しい順。TOPには5件まで表示）
+        type: object
+        list: true
+        fields:
+          - { name: date, label: 日付（例：20260104）, type: string }
+          - { name: text, label: 内容（例：BSR+3）, type: string }
+      - name: credits
+        label: 素材・リンク表記
+        type: text
+      - name: old_text
+        label: OLD欄の文章
+        type: text
+      - name: readme_text
+        label: READMEの本文
+        type: text
+        description: 改行はそのまま表示されます。HTMLタグ（<strong>など）も使えます

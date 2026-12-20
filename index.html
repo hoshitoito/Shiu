@@ -1,35 +1,26 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shiu</title>
-  <link rel="stylesheet" href="/Shiu/common/base.css">
-</head>
-<body>
+---
+layout: default
+---
+<div class="section">
+<h1 class="top-title">{{ site.title }}</h1>
+<p>{{ site.data.site.catchcopy }}</p>
+</div>
 
-  <div class="main-container">
-    <h1>星糸と糸雨</h1>
+<div class="section">
+<p>{{ site.data.site.top_text | newline_to_br }}</p>
+<br>
+<p class="top-links">
+<strong><a href="{{ '/readme/' | relative_url }}">README</a></strong>
+<strong><a href="{{ '/texts/' | relative_url }}">TEXTS</a></strong>
+<strong><a href="{{ '/memo/' | relative_url }}">MEMO</a></strong>
+</p>
+</div>
 
-    <p>ただ、ただ、夜明けまで降りしきる。</p>
-
-    <p style="margin-top: 40px; font-size: 0.8rem;">
-      雑食性の夢小説サイト<br>
-      詳細はREADMEより
-    </p>
-
-    <nav>
-      <ul>
-        <li><a href="/Shiu/info/info.html">README</a></li>
-        <li><a href="/Shiu/text/text.html">TEXTS</a></li>
-        <li><a href="/Shiu/memo/memo.html">MEMO</a></li>
-      </ul>
-    </nav>
-
-    <div style="margin-top: 30px; font-size: 0.8rem; color: #888;">
-      ♥ clap!
-    </div>
-  </div>
-
-</body>
-</html>
+<div class="section">
+<ul class="update-list">
+{% for u in site.data.site.updates limit: 5 %}<li>{{ u.date }} {{ u.text }}</li>
+{% endfor %}
+</ul>
+<br><br>
+<p>{{ site.data.site.credits | newline_to_br }}</p>
+</div>

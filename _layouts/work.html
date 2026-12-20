@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign chapters = site.chapters | where: "work", page.key | sort: "no" %}
+{% if page.custom_css and page.custom_css != "" %}
+{%- comment -%} 作品専用デザインの目次（クラス名：wrp / sec / ft） {%- endcomment -%}
+<div class="wrp">
+<h1>{{ page.title }}</h1>
+<div class="sec">
+{% if page.header_image %}<img src="{{ page.header_image }}" alt="{{ page.title }}"><br><br>{% endif %}
+{% if page.description %}{{ page.description | newline_to_br }}<br><br>{% endif %}
+{% for c in chapters %}<a href="{{ c.url | relative_url }}">{{ c.title }}{% if c.subtitle %}<p>{{ c.subtitle }}</p>{% endif %}</a>
+{% endfor %}
+</div>
+<div class="ft">名前変換は <a href="{{ '/texts/' | relative_url }}">TEXTS</a> にて<br><a href="{{ '/' | relative_url }}">TOP</a></div>
+</div>
+{% else %}
+<div class="section">
+<h2>{{ page.title }}</h2>
+{% if page.header_image %}<p><img src="{{ page.header_image }}" alt="{{ page.title }}" style="max-width:100%"></p>{% endif %}
+{% if page.note %}<p>::{{ page.note }}</p>{% endif %}
+{% if page.category == "long" %}<p class="small">名前変換は <a href="{{ '/texts/' | relative_url }}"><strong>TEXTS</strong></a> にて</p>{% endif %}
+{% if page.description %}<p>{{ page.description | newline_to_br }}</p>{% endif %}
+<br>
+<ul class="toc">
+{% for c in chapters %}
+<li><h3><a href="{{ c.url | relative_url }}">{{ c.title }}{% if c.subtitle %} {{ c.subtitle }}{% endif %}</a></h3></li>
+{% endfor %}
+</ul>
+</div>
+<p><a href="{{ '/texts/' | relative_url }}"><strong>TEXTS</strong></a></p>
+{% endif %}

@@ -1,0 +1,34 @@
+# サイト全体の設定
+title: 星糸と糸雨
+description: ただ、ただ、夜明けまで降りしきる。
+baseurl: "/Shiu"
+url: "https://hoshitoito.github.io"
+lang: ja
+
+# 何も入力されていないときの名前（Long以外の作品で使います）
+default_dream_name: ナナシ
+
+# .md を Markdown として変換しない（改行と空行をそのまま表示するため）
+markdown_ext: "markdown"
+
+collections:
+  works:
+    output: true
+    permalink: /texts/:name/
+  chapters:
+    output: true
+    permalink: /texts/:name/
+  memos:
+    output: false
+
+defaults:
+  - scope: { path: "", type: works }
+    values: { layout: work }
+  - scope: { path: "", type: chapters }
+    values: { layout: chapter }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README-運用.md

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+{%- comment -%} 作品専用CSSがある作品は、共通CSSの代わりにそれを使う {%- endcomment -%}
+{%- assign theme_work = nil -%}
+{%- if page.collection == "works" -%}{%- assign theme_work = page -%}
+{%- elsif page.collection == "chapters" -%}{%- assign theme_work = site.works | where: "key", page.work | first -%}{%- endif -%}
+{%- if theme_work and theme_work.custom_css and theme_work.custom_css != "" %}
+<style>
+{{ theme_work.custom_css }}
+</style>
+{%- assign themed = true -%}
+{%- else %}
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- assign themed = false -%}
+{%- endif %}
+</head>
+<body{% if themed %} class="themed work-{{ theme_work.key }}"{% endif %}>
+{% if themed %}
+<header></header>
+{{ content }}
+<footer></footer>
+{% else %}
+<div class="wrap">
+<main>
+{{ content }}
+</main>
+<footer>
+<a href="{{ '/' | relative_url }}">TOP</a>
+</footer>
+</div>
+{% endif %}
+<script>window.SITE_DEFAULT_DREAM_NAME = {{ site.default_dream_name | jsonify }};</script>
+<script src="{{ '/assets/js/dreamname.js' | relative_url }}"></script>
+</body>
+</html>
