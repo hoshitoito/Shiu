@@ -453,3 +453,49 @@ footer a:hover{
 color: #000;
 background-color: #C8EB85;
 }
+
+/* MEMO の折りたたみ */
+.memo-fold{
+margin-top: 10px;
+}
+
+.memo-fold summary{
+font-family: 'Marcellus', serif;
+font-size: 11px;
+background-color: #000;
+color: #FFF;
+display: inline-block;
+padding: 0 5px;
+cursor: pointer;
+list-style: none;
+transition: 0.2s;
+}
+
+.memo-fold summary::-webkit-details-marker{
+display: none;
+}
+
+.memo-fold summary::before{
+content: "▸ ";
+}
+
+.memo-fold[open] summary::before{
+content: "▾ ";
+}
+
+.memo-fold summary:hover{
+background-color: #C8EB85;
+color: #000;
+}
+
+.memo-fold p,
+.memo-fold p *{
+font-size: 11px;
+color: #BBB;
+}
+
+.memo-fold p{
+margin-top: 10px;
+padding-left: 10px;
+border-left: 1px solid rgba(255,255,255,0.3);
+}

@@ -125,6 +125,14 @@ content:
       - name: body
         label: 本文
         type: text
+      - name: fold_label
+        label: 折りたたみボタンの文字（任意）
+        type: string
+        description: 空欄なら「続きを読む」になります（例：ネタバレ注意）
+      - name: fold_body
+        label: 追記（たたむ部分・任意）
+        type: text
+        description: ここに書いた内容は最初はたたまれていて、ボタンを押すと開きます
 
   - name: site
     label: サイト設定（TOP・README・更新履歴・OLD）
