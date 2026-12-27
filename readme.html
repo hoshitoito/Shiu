@@ -6,4 +6,5 @@ permalink: /readme/
 <div class="section">
 <h2>README</h2>
 <p>{{ site.data.site.readme_text | newline_to_br }}</p>
+{% if site.data.site.notice %}<br><p class="small">{{ site.data.site.notice | newline_to_br }}</p>{% endif %}
 </div>

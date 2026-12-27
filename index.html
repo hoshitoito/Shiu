@@ -24,3 +24,5 @@ layout: default
 <br><br>
 <p>{{ site.data.site.credits | newline_to_br }}</p>
 </div>
+
+{% if site.data.site.notice %}<p class="small notice">{{ site.data.site.notice | newline_to_br }}</p>{% endif %}

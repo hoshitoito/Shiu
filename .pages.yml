@@ -178,6 +178,10 @@ content:
       - name: old_text
         label: OLD欄の文章
         type: text
+      - name: notice
+        label: 転載・AI学習禁止の表記
+        type: text
+        description: TOPの下とREADMEの下に表示されます
       - name: readme_text
         label: READMEの本文
         type: text
