@@ -193,8 +193,8 @@ toc_html: |-
     <p class="kotei-talk"><span class="c1">「なんていうか、俺たちって腐れ縁、だよな」</span><br><span class="c2">「はぁ？だれが腐ってるって？」</span></p>
   </div>
   <div class="kotei-card">
-    <div class="kotei-title"><h2>逆転裁判／成歩堂・矢張</h2></div>
-    <p class="kotei-note">ちょっとした設定や会話をここに書く（仮）<br>1・2行ほど</p>
+    <div class="kotei-title"><img src="/Shiu/assets/img/03.png"></div>
+    <p class="kotei-note">成歩堂たちの幼馴染で学芸員。わりと不運体質</p>
     <ul class="kotei-list">
       <li><a href="/Shiu/texts/kotei-06/"><span class="num">1</span>：ヒーロー</a></li>
       <li><a href="/Shiu/texts/kotei-07/"><span class="num">2</span>：最後に残ったものの名は</a></li>
