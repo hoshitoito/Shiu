@@ -181,8 +181,8 @@ custom_css: >-
 toc_html: |-
   <div class="kotei">
   <div class="kotei-card">
-    <div class="kotei-title"><img src="/Shiu/assets/img/画像のファイル名"></div>
-    <p class="kotei-note">ちょっとした設定や会話をここに書く（仮）<br>1・2行ほど</p>
+    <div class="kotei-title"><img src="/Shiu/assets/img/01.png"></div>
+    <p class="kotei-note">H×H　ハンゾー、ハンター試験あたり。口と態度のわるい腐女子な幼馴染</p>
     <ul class="kotei-list">
       <li><a href="/Shiu/texts/kotei-01/"><span class="num">1</span>：旅立ちはギャルゲと共に</a></li>
       <li><a href="/Shiu/texts/kotei-02/"><span class="num">2</span>：どうすれば君の隣を歩けるのか</a></li>
@@ -190,7 +190,7 @@ toc_html: |-
       <li><a href="/Shiu/texts/kotei-04/"><span class="num">4</span>：卵かけごはん</a></li>
       <li><a href="/Shiu/texts/kotei-05/"><span class="num">5</span>：以心伝心ってこういうことかい？</a></li>
     </ul>
-    <p class="kotei-talk">2人のやり取り（仮）<br><span class="c1">「この文章は右寄せがいいなって」</span><br><span class="c2">「はぁ？めんどうなこというじゃん」</span></p>
+    <p class="kotei-talk"><span class="c1">「なんていうか、俺たちって腐れ縁、だよな」</span><br><span class="c2">「はぁ？だれが腐ってるって？」</span></p>
   </div>
   <div class="kotei-card">
     <div class="kotei-title"><h2>逆転裁判／成歩堂・矢張</h2></div>
