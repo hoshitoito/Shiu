@@ -20,7 +20,7 @@ list-style-type: none;
 }
 
 body:before{
-background: url(../img/bg.jpg) no-repeat center top;
+background: url(../img/bg1-general.jpeg) no-repeat center top;
 background-size: cover;
 content: "";
 display: block;
