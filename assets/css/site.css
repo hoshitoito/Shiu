@@ -424,6 +424,60 @@ color: #FFF;
 margin-top: 10px;
 }
 
+/* 拍手（TOPのメニューの下） */
+.clap-form{
+margin: 20px auto 0;
+}
+
+.clap-message{
+width: 180px;
+max-width: 60%;
+margin: 0 6px 0 0;
+height: 24px;
+box-sizing: border-box;
+padding: 0 6px;
+background-color: rgba(40, 40, 40, 0.9);
+color: #DDD;
+border: 1px solid #555;
+border-radius: 0;
+font-family: inherit;
+font-size: 12px;
+vertical-align: middle;
+}
+
+.clap-btn{
+-webkit-appearance: none;
+appearance: none;
+border: none;
+border-radius: 0;
+background-color: #C8EB85;
+color: #000;
+font-family: inherit;
+font-size: 12px;
+height: 24px;
+box-sizing: border-box;
+padding: 0 10px;
+vertical-align: middle;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.clap-btn:hover{
+background-color: #000;
+color: #FFF;
+}
+
+.clap-btn:disabled{
+opacity: 0.5;
+cursor: default;
+}
+
+.clap-message:focus{
+width: 180px;
+color: #FFF;
+border-color: #888;
+}
+
 /* MEMO */
 .memo-item{
 text-align: left;

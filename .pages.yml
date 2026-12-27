@@ -178,6 +178,12 @@ content:
       - name: old_text
         label: OLD欄の文章
         type: text
+      - name: clap_form
+        label: 拍手の送信先（GoogleフォームのformResponse URL・通常は触らない）
+        type: string
+      - name: clap_entry
+        label: 拍手の欄番号（entry.数字・通常は触らない）
+        type: string
       - name: notice
         label: 転載・AI学習禁止の表記
         type: text

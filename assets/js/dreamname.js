@@ -102,3 +102,28 @@ document.addEventListener("DOMContentLoaded", function () {
   gate.querySelector(".age-gate-btn").addEventListener("click", check);
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
 });
+
+// 拍手（TOP）：Googleフォームへ送信。中身はフォームの「回答」で読む
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector("[data-clap]");
+  if (!box) return;
+  var btn = box.querySelector(".clap-btn");
+  var msg = box.querySelector(".clap-message");
+  var err = box.querySelector(".clap-error");
+  btn.addEventListener("click", function () {
+    var text = msg.value.trim() || "（拍手のみ）";
+    var data = new URLSearchParams();
+    data.append(box.getAttribute("data-entry"), text);
+    btn.disabled = true;
+    err.hidden = true;
+    fetch(box.getAttribute("data-action"), { method: "POST", mode: "no-cors", body: data })
+      .then(function () {
+        msg.value = "";
+        setTimeout(function () { btn.disabled = false; }, 3000);
+      })
+      .catch(function () {
+        err.hidden = false;
+        btn.disabled = false;
+      });
+  });
+});

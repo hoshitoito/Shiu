@@ -14,6 +14,12 @@ layout: default
 <strong><a href="{{ '/texts/' | relative_url }}">TEXTS</a></strong>
 <strong><a href="{{ '/memo/' | relative_url }}">MEMO</a></strong>
 </p>
+{% assign clap = site.data.site %}{% if clap.clap_form %}
+<div class="clap-form" data-clap data-action="{{ clap.clap_form }}" data-entry="{{ clap.clap_entry }}">
+<input type="text" class="clap-message" maxlength="200" aria-label="一言（任意）"><button type="button" class="clap-btn">Clap!</button>
+<p class="clap-error small" hidden>送信できませんでした。時間をおいてもう一度お試しください。</p>
+</div>
+{% endif %}
 </div>
 
 <div class="section">
