@@ -157,7 +157,7 @@ max-width: 700px;
 width: 100%;
 margin: 0 auto 50px;
 padding: 40px 8% 60px;
-background-color: rgba(0, 0, 0, 0.6);
+background-color: rgba(0, 0, 0, 0.72);
 }
 
 .group + .group{
@@ -327,11 +327,13 @@ font-size: 12px;
 /* 作品一覧 */
 .genre{
 margin-top: 20px;
+text-align: left;
 color: #DDD;
 }
 
 .work-line{
 display: block;
+text-align: left;
 }
 
 .work-note{
