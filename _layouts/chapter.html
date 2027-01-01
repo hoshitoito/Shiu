@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign dv_work = site.works | where: "key", page.work | first %}{% if dv_work.category == "dreamverse" %}{% include dv_chapter.html %}{% else %}
 {% assign work = site.works | where: "key", page.work | first %}
 {% assign chapters = site.chapters | where: "work", page.work | sort: "no" %}
 {% if page.series %}{% assign chapters = chapters | where: "series", page.series %}{% endif %}
@@ -48,4 +49,5 @@ layout: default
 </div>
 </div>
 <p><a href="{{ work.url | relative_url }}"><strong>目次</strong></a> <a href="{{ '/texts/' | relative_url }}"><strong>TEXTS</strong></a></p>
+{% endif %}
 {% endif %}

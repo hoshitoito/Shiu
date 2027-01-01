@@ -1,0 +1,1 @@
+<form data-people-form aria-label="名前変換"><ul>{% for n in include.names %}<li><label>{{ n | split: "@" | first }}<input type="text" data-who="{{ n | escape }}" placeholder="名前変換" maxlength="20" autocomplete="off"></label></li>{% endfor %}</ul><button type="submit">決定</button><p class="people-status" role="status"></p></form>

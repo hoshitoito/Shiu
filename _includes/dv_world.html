@@ -1,0 +1,11 @@
+{%- assign w = include.w -%}{%- assign n = site.chapters | where: "work", w.key | size -%}
+<li class="box{% if n == 0 %} soon{% endif %}" data-name-list data-default-name="{{ w.default_name | default: site.default_dream_name | escape }}">
+{% if n > 0 %}<a href="{{ w.url | relative_url }}">{% endif %}
+<span class="window" style="--b:{{ w.color_bg | default: "#3b4654" }};--a:{{ w.color_accent | default: "#cfd8df" }}{% if w.bg_image and n > 0 %};background-image:url({{ w.bg_image }}){% endif %}">{% if n == 0 %}<em>準備中</em>{% endif %}</span>
+<span class="row-title">{{ w.title }}</span>
+{% if n > 0 %}</a>{% endif %}
+<p class="row-note"><i>//</i> {{ w.partner }}{% if w.partner and w.intro %}、{% endif %}{{ w.intro }}</p>
+{%- for g in w.guestbook %}
+<p class="hand">{{ g.text }}{% if g.name %}<span class="sign">{{ g.name }}</span>{% endif %}</p>
+{%- endfor %}
+</li>

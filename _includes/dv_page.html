@@ -1,0 +1,28 @@
+{%- comment -%} ドリームバースのページの外枠 {%- endcomment -%}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+<title>{{ page.title }} | {{ site.title }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Klee+One&family=Marcellus&family=Noto+Sans+JP:wght@300;500&family=Zen+Old+Mincho:wght@400;700&family=Zen+Maru+Gothic&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/dreamverse.css' | relative_url }}">
+{%- assign w = nil -%}
+{%- if page.collection == "works" -%}{%- assign w = page -%}{%- elsif page.collection == "chapters" -%}{%- assign w = site.works | where: "key", page.work | first -%}{%- endif -%}
+{%- if w and page.kind != "extra" %}
+<style>
+:root{ --bg:{{ w.color_bg | default: "#15171a" }}; --fg:{{ w.color_text | default: "#e6e6e6" }}; --accent:{{ w.color_accent | default: "#c9a227" }}; }
+{% if w.bg_image %}body::before{ background-image:url({{ w.bg_image }}); }{% endif %}
+</style>
+{%- endif %}
+{% if w.custom_css and w.custom_css != "" and page.kind != "extra" %}<style>
+{{ w.custom_css | replace: "__BG_IMAGE__", w.bg_image }}
+</style>{% endif %}
+</head>
+<body class="{{ page.dv_class }}{% if w.key %} work-{{ w.key }}{% endif %}{% if w and page.kind != 'extra' %} world{% else %} room{% endif %}{% if w.scene and page.kind != "extra" %} scene-{{ w.scene }}{% endif %}{% if page.kind %} kind-{{ page.kind }}{% endif %}">
+{{ content }}
+<script>window.SITE_DEFAULT_DREAM_NAME = {{ site.default_dream_name | jsonify }};</script>
+<script src="{{ '/assets/js/dreamname.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% assign who = page.names %}{% if who == nil or who.size == 0 %}{% assign who = page.default_name | split: "||" %}{% endif %}
+{% assign chs = site.chapters | where: "work", page.key | sort: "no" %}
+{% assign extras = chs | where: "kind", "extra" %}
+{% if page.board %}{% include dv_board.html text=page.board %}{% endif %}
+{% if page.scene == "desk" %}
+<main class="desk" data-default-name="{{ page.default_name | default: site.default_dream_name | escape }}">
+{% assign lines = page.title_lines %}{% if lines == nil or lines.size == 0 %}{% assign lines = page.title | split: "||" %}{% endif %}{% include dv_slant.html lines=lines %}
+{% if who.size > 0 %}<div class="names">{% include dv_names.html names=who %}</div>{% endif %}
+<p class="links"><a href="{{ '/texts/dreamverse/' | relative_url }}">ドリームバース</a><i>・</i><a href="{{ '/texts/' | relative_url }}">TEXTS</a></p>
+<p class="blurb">{{ page.intro }}</p>
+{% assign gs = chs | group_by: "group" %}
+{% for g in gs %}<section class="part"><span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h2>{{ g.name | default: "本編" }}</h2>
+<ul>{% for c in g.items %}<li><a href="{{ c.url | relative_url }}">{{ c.title }}</a></li>{% endfor %}</ul></section>
+{% endfor %}
+</main>
+{% else %}
+<main data-default-name="{{ page.default_name | default: site.default_dream_name | escape }}">
+<p class="to-dv"><a href="{{ '/texts/dreamverse/' | relative_url }}">ドリームバース</a></p>
+<h1>{{ page.title }}</h1>
+{% if who.size > 0 %}<div class="names">{% include dv_names.html names=who %}</div>{% endif %}
+{% if page.partner %}<p class="lead">{{ page.partner }}</p>{% endif %}
+{% if page.description %}<p class="desc">{{ page.description | newline_to_br }}</p>{% endif %}
+{% if chs.size == 0 %}<p class="desc">準備中です。</p>{% endif %}
+{% if page.toc_html and page.toc_html != "" %}{{ page.toc_html | replace: "__HEADER_IMAGE__", page.header_image }}{% else %}<ol class="toc">
+{% for c in chs %}{% unless c.kind == "extra" %}<li{% if c.kind == "intervene" %} class="cut"{% endif %}><a href="{{ c.url | relative_url }}">{{ c.title }}{% if c.subtitle %}<small>{{ c.subtitle }}</small>{% endif %}</a></li>
+{% endunless %}{% endfor %}
+</ol>{% endif %}
+
+</main>
+{% if extras.size > 0 %}
+<section class="breach"><div class="tear"></div>
+{% include dv_board.html text="おつかれさま:) こっちにも来る？" %}
+<div class="breach-in">
+<h2>ここから本編外</h2>
+<p>別の世界の人たちが出てくるおまけです。<br>読まなくても、本編は完結しています。</p>
+<ul>{% for c in extras %}<li><a href="{{ c.url | relative_url }}">{{ c.title }}</a></li>{% endfor %}</ul>
+</div>
+</section>
+{% endif %}
+{% endif %}

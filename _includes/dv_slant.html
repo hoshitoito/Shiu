@@ -1,0 +1,1 @@
+<h1 class="slant">{% for l in include.lines %}<span class="l{{ forloop.index }}">{% if forloop.last %}<b>{{ l | slice: 0 }}</b>{{ l | slice: 1, 99 }}{% else %}{{ l }}{% endif %}</span>{% endfor %}</h1>

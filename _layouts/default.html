@@ -1,3 +1,7 @@
+{%- assign dv = false -%}
+{%- if page.dreamverse or page.category == "dreamverse" -%}{%- assign dv = true -%}
+{%- elsif page.collection == "chapters" -%}{%- assign dv_work = site.works | where: "key", page.work | first -%}{%- if dv_work.category == "dreamverse" -%}{%- assign dv = true -%}{%- endif -%}{%- endif -%}
+{%- if dv -%}{% include dv_page.html %}{%- else -%}
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -38,3 +42,4 @@
 <script src="{{ '/assets/js/dreamname.js' | relative_url }}"></script>
 </body>
 </html>
+{% endif %}

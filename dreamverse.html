@@ -1,0 +1,33 @@
+---
+layout: default
+dreamverse: true
+title: ドリームバース
+permalink: /texts/dreamverse/
+dv_class: entrance
+---
+{% include dv_board.html text="やほ:) 好きな世界からどうぞ" %}
+<main>
+<h1>ドリームバース</h1>
+<p class="lead">どの世界も、いま同時に存在しています。<br>どこから読んでも、ひとつだけ読んでも。</p>
+{% assign ws = site.works | where: "category", "dreamverse" | sort: "order" %}
+<ul class="line">
+{% for x in ws %}{% if x.zone == "top" %}{% include dv_world.html w=x %}{% endif %}{% endfor %}
+</ul>
+<div class="roots">
+<ul class="worlds">
+{% for x in ws %}{% unless x.zone == "top" or x.zone == "bottom" or x.zone == "last" %}{% include dv_world.html w=x %}{% endunless %}{% endfor %}
+</ul>
+</div>
+<ul class="line">
+{% for x in ws %}{% if x.zone == "bottom" %}{% include dv_world.html w=x %}{% endif %}{% endfor %}
+</ul>
+<section class="keepers">
+{% for x in ws %}{% if x.zone == "last" %}
+{% assign n = site.chapters | where: "work", x.key | size %}<h2>{% if n > 0 %}<a href="{{ x.url | relative_url }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</h2>{% if n == 0 %}
+<p>準備中</p>{% endif %}
+<p>{{ x.intro }}</p>
+<ul class="five" data-name-list data-default-name=""><li style="--c:#a8872d">##陽菜##</li><li style="--c:#4d5140">ラムロウ</li><li style="--c:#26365c">バッキー</li><li style="--c:#58b4dc">##紬##</li><li style="--c:#124024">ロキ</li></ul>
+{% endif %}{% endfor %}
+</section>
+<p class="foot"><a href="{{ '/texts/' | relative_url }}">TEXTS</a><a href="{{ '/' | relative_url }}">TOP</a></p>
+</main>

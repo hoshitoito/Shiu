@@ -1,0 +1,166 @@
+/* ドリームバース共通。作品ごとの色は --bg / --fg / --accent で差し替える */
+:root{ --bg:#fbfcfd; --fg:#2b3138; --accent:#3f9dc8; --gold:#d9a21b; --sky:#8fd6f2; --line:#d9dfe4; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--bg); color:var(--fg); font:300 14px/2.1 'Noto Sans JP',sans-serif; letter-spacing:.06em; overflow-x:hidden; }
+body::before{ content:""; position:fixed; inset:0; z-index:-1; background:center top/cover no-repeat; }
+a{ color:inherit; text-decoration:none; }
+a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+ul,ol{ list-style:none; }
+h1,h2,.row-title,.toc a{ font-family:'Zen Old Mincho',serif; font-weight:400; }
+h1{ font-size:30px; line-height:1.5; letter-spacing:.1em; text-wrap:balance; }
+main{ position:relative; max-width:680px; margin:0 auto; padding:60px 28px 80px; }
+.tag{ font-size:11px; line-height:1.6; border:1px solid currentColor; padding:0 6px; margin-left:10px; white-space:nowrap; letter-spacing:.05em; }
+.hand{ font-family:'Klee One','Zen Old Mincho',cursive; font-size:15px; line-height:1.8; letter-spacing:.04em; }
+.sign{ display:inline-block; margin-left:1.2em; }
+
+/* 白い部屋 */
+.room::before{ height:420px; bottom:auto; background:
+ linear-gradient(to top right,transparent 49.8%,#dfe5ea 49.9%,transparent 50.1%) left top/22% 190px no-repeat,
+ linear-gradient(to top left,transparent 49.8%,#dfe5ea 49.9%,transparent 50.1%) right top/22% 190px no-repeat,
+ linear-gradient(#dfe5ea,#dfe5ea) center 190px/56% 1px no-repeat,
+ linear-gradient(#dfe5ea,transparent) 22% 190px/1px 230px no-repeat,
+ linear-gradient(#dfe5ea,transparent) 78% 190px/1px 230px no-repeat;
+ transform:scaleY(1); }
+
+/* 電光掲示板 */
+.board-wrap{ perspective:900px; padding:54px 20px 0; text-align:center; }
+.board{ display:inline-block; max-width:100%; background:#14171a; border:7px solid #30363c; border-radius:3px; padding:14px 26px; animation:sway 9s ease-in-out infinite alternate;
+ box-shadow:0 34px 30px -22px rgba(40,60,80,.35); transform:rotateY(-13deg) rotateZ(-1.2deg); position:relative; overflow:hidden; }
+.board::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle,transparent 55%,rgba(12,14,16,.5) 75%) 0 0/3px 3px; }
+.board p{ font:400 21px/1.5 'DotGothic16',monospace; letter-spacing:.08em; color:#ffd056; text-shadow:0 0 1px #ffd056,0 0 10px rgba(255,185,40,.65); }
+@keyframes sway{ to{ transform:rotateY(13deg) rotateZ(1deg); } }
+@media (prefers-reduced-motion:reduce){ .board{ animation:none; } }
+
+/* 入口 */
+.entrance h1,.entrance .lead{ text-align:center; }
+.entrance h1{ font-size:34px; }
+.lead{ margin-top:10px; }
+/* 1本にまとまった糸 */
+.line{ position:relative; max-width:640px; margin:0 auto; padding:54px 0 40px; text-align:center; background:url(../img/dv-thread.svg) center top repeat-y; }
+.line .box{ position:relative; width:min(380px,100%); margin:0 auto 62px; }
+.line .box:last-child{ margin-bottom:0; }
+.line .box .window{ height:132px; }
+.row-title{ font-size:19px; letter-spacing:.06em; margin-right:8px; }
+a.row-title{ background:linear-gradient(var(--sky),var(--sky)) 0 92%/100% 5px no-repeat; transition:background-size .25s; }
+a.row-title:hover{ background-size:100% 60%; }
+.row .tag{ margin:0 8px 0 0; }
+.row-note{ font-size:13px; }
+.row-note i{ font-style:normal; color:var(--gold); margin-right:3px; }
+.row .hand{ color:#2d6f92; margin-top:4px; }
+.soon .row-title,.soon .row-note,.soon .tag{ color:#717a83; }
+.keepers{ margin-top:0; position:relative; text-align:center; background:#dededb; padding:38px 24px 34px; }
+.keepers h2{ font-size:22px; letter-spacing:.1em; }
+.keepers h2 a{ background:linear-gradient(#cdb577,#cdb577) 0 92%/100% 6px no-repeat; }
+.five{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 20px; margin-top:14px; font-size:12px; }
+.five li::before{ content:""; display:inline-block; width:14px; height:3px; background:var(--c); vertical-align:middle; margin-right:6px; }
+.foot{ text-align:center; margin-top:50px; }
+.foot a{ margin:0 12px; border-bottom:1px solid; }
+
+/* 並行して存在する世界:それぞれ独立した窓。線ではつながない */
+.entrance main{ max-width:880px; }
+.worlds{ display:grid; grid-template-columns:1fr 1fr; gap:112px 84px; margin-top:0; padding-bottom:70px; align-items:start; }
+.roots .box:nth-child(even){ margin-top:78px; margin-bottom:-78px; }
+.window{ display:flex; align-items:center; justify-content:center; height:118px; margin-bottom:16px; background:radial-gradient(circle at 74% 32%,var(--a) 0 9px,color-mix(in srgb,var(--a) 45%,transparent) 11px,transparent 90px),linear-gradient(var(--b),color-mix(in srgb,var(--b) 62%,var(--a))) center/cover;
+ border:6px solid #fff; outline:1px solid #cfd7dd; box-shadow:0 26px 24px -20px rgba(40,60,80,.45),inset 0 7px 12px rgba(0,0,0,.35); transition:transform .3s; }
+.box a:hover .window,.box a:focus-visible .window{ transform:translateY(-5px); }
+.box a .row-title{ background:linear-gradient(var(--sky),var(--sky)) 0 92%/100% 5px no-repeat; }
+.box .row-note{ margin-top:6px; }
+.box .hand,.row .hand{ color:#2d6f92; margin-top:4px; }
+.soon .window{ background:repeating-linear-gradient(#f1f4f6 0 9px,#dde3e8 9px 10px); box-shadow:0 26px 24px -20px rgba(40,60,80,.3); }
+.window em{ font-style:normal; font-size:12px; background:#fbfcfd; color:#5f6971; padding:0 12px; line-height:2; }
+/* 根のように広がってからまる糸 */
+.roots{ position:relative; width:min(1500px,100vw); margin-left:50%; transform:translateX(-50%); padding:150px 28px 190px; isolation:isolate; --h:1300px;
+ background:url(../img/dv-roots-pc-head.svg) top/100% var(--h) no-repeat,url(../img/dv-roots-pc-foot.svg) bottom/100% var(--h) no-repeat; }
+/* 作品が増えても糸が引きのばされないよう、真ん中は同じ長さでくり返す */
+.roots::before{ content:""; position:absolute; z-index:-1; left:0; right:0; top:var(--h); bottom:var(--h); background:url(../img/dv-roots-pc-mid.svg) top/100% var(--h) round; }
+.roots .worlds{ max-width:824px; margin:0 auto; padding-bottom:78px; }
+.box{ background:rgba(251,252,253,.9); padding:0 0 12px; box-shadow:0 0 16px 10px rgba(251,252,253,.9); }
+.keepers{ max-width:640px; margin-left:auto; margin-right:auto; }
+
+/* 各作品(共通の型) */
+.to-dv{ font-size:12px; margin-bottom:34px; }
+.to-dv a{ border-bottom:1px solid var(--accent); padding-bottom:2px; }
+.world h1{ color:var(--fg); }
+.world main > .lead{ color:var(--accent); }
+.desc{ margin-top:30px; }
+.toc{ margin-top:46px; border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent); }
+.toc li{ border-bottom:1px solid color-mix(in srgb,var(--fg) 28%,transparent); }
+.toc a{ display:block; padding:13px 4px; font-size:16px; line-height:1.7; transition:.2s; }
+.toc a:hover{ color:var(--accent); padding-left:12px; }
+.toc small{ font:300 12px 'Noto Sans JP',sans-serif; margin-left:14px; opacity:.85; }
+/* 介入:目次に貼られた付箋とテープ */
+.toc .cut{ position:relative; z-index:1; height:62px; border-bottom:0; }
+.toc .cut a{ position:absolute; left:-20px; right:12%; top:-7px; padding:20px 26px 18px; background:linear-gradient(178deg,#ffdf80,#ffe9a6 55%,#ffe294); color:#3a2f10; font-family:'Klee One',cursive; transform:rotate(-1.7deg);
+ box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 14px -9px rgba(0,0,0,.65); clip-path:none; border-radius:0 0 26px 2px/0 0 5px 2px; }
+.toc .cut a:hover{ color:#3a2f10; padding-left:26px; transform:rotate(-.6deg); }
+.toc .cut a::before{ content:""; position:absolute; left:44%; top:-15px; width:104px; height:27px; transform:rotate(3deg); background:linear-gradient(rgba(255,255,255,.5),rgba(225,240,248,.38) 40%,rgba(255,255,255,.48));
+ clip-path:polygon(0 0,3% 12%,0 25%,3% 37%,0 50%,3% 62%,0 75%,3% 87%,0 100%,100% 100%,97% 87%,100% 75%,97% 62%,100% 50%,97% 37%,100% 25%,97% 12%,100% 0); }
+
+/* 本編外:作品のページが途切れて白い部屋になる */
+.breach{ --fg:#2b3138; background:#fbfcfd; color:#2b3138; margin-top:110px; padding-bottom:90px; text-align:center; position:relative; }
+.tear{ position:absolute; left:0; right:0; top:-90px; height:130px; background:url(../img/dv-tear.svg) center top repeat-x; }
+.breach .board-wrap{ position:relative; }
+.breach-in{ max-width:620px; margin:38px auto 0; padding:0 28px; }
+.breach h2{ font-size:20px; letter-spacing:.14em; }
+.breach li{ margin-top:22px; }
+.breach li a{ font:400 18px 'Zen Old Mincho',serif; background:linear-gradient(var(--sky),var(--sky)) 0 92%/100% 5px no-repeat; }
+
+/* 本文 */
+.text{ margin-top:54px; word-break:break-word; line-height:2.25; }
+.dn{ font-weight:inherit; }
+.pager{ display:flex; justify-content:space-between; align-items:baseline; margin-top:80px; }
+.pager span{ min-width:4em; } .pager span:last-child{ text-align:right; }
+.pager a{ border-bottom:1px solid var(--accent); padding-bottom:3px; }
+/* ゲストブックのメッセージ:【 】だけの行に自動で付く */
+.msg{ display:inline-block; background:#eeeae0; padding:5px 14px; line-height:1.9; }
+
+/* スカベンジャーズ:写真の上に白い文字、斜めの題、点線のかぎ括弧 */
+.scene-desk{ font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif; font-weight:400; }
+.scene-desk main{ max-width:640px; padding-top:96px; text-align:center; }
+.slant{ display:inline-block; text-align:left; font-weight:700; font-size:32px; letter-spacing:.22em; line-height:1.75; transform:rotate(-9deg); margin-bottom:34px; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.slant span{ display:block; } .slant .l2{ margin-left:.5em; }
+.slant b{ display:inline-block; font-weight:700; background:#fff; color:#14181a; line-height:1.3; padding:0 0 0 .1em; width:1.34em; letter-spacing:0; text-align:center; margin-right:.2em; text-shadow:none; }
+.links{ letter-spacing:.14em; } .links i{ font-style:normal; margin:0 .7em; } .links a:hover,.part a:hover{ color:var(--accent); }
+.blurb{ margin-top:20px; font-size:13px; letter-spacing:.1em; opacity:.9; }
+.part{ position:relative; width:280px; max-width:100%; margin:86px auto 0; padding:0 26px 34px; }
+/* 点線のかぎ括弧:左右の縦線と、上下の短い横線 */
+.part::before,.part::after{ content:""; position:absolute; top:62px; bottom:0; width:20px; border:1px dotted rgba(255,255,255,.85); pointer-events:none; }
+.part::before{ left:0; border-right:0; } .part::after{ right:0; border-left:0; }
+.part .no{ display:inline-block; min-width:32px; height:32px; line-height:32px; background:#fff; color:#14181a; font:400 16px/32px 'Marcellus','Zen Old Mincho',serif; letter-spacing:.06em; }
+.part h2{ font-weight:700; font-size:17px; letter-spacing:.2em; line-height:1.6; margin-top:12px; }
+.part ul{ margin-top:24px; line-height:2; letter-spacing:.1em; }
+/* 名前変換:作品タイトルの真下 */
+.names{ margin:22px 0 30px; font-size:13px; }
+.names form,.names ul{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; }
+.names label{ display:flex; align-items:baseline; gap:10px; white-space:nowrap; }
+.names input{ width:118px; background:none; border:0; border-bottom:1px dotted currentColor; border-radius:0; color:inherit; font:inherit; padding:2px 4px; } .names input::placeholder{ color:inherit; opacity:.6; }
+.names button{ background:#fff; color:#14181a; border:0; font:inherit; font-size:12px; letter-spacing:.14em; padding:3px 16px; cursor:pointer; }
+.people-status{ font-size:12px; } .people-status:empty{ display:none; }
+.scene-desk .names{ margin:6px 0 34px; } .scene-desk .names form,.scene-desk .names ul{ justify-content:center; }
+.scene-desk .text{ position:relative; text-align:left; margin-top:64px; padding:44px 40px; line-height:2.35; background:rgba(8,11,12,.5); }
+.scene-desk .text::before,.scene-desk .text::after{ content:""; position:absolute; top:0; bottom:0; width:20px; border:1px dotted rgba(255,255,255,.8); }
+.scene-desk .text::before{ left:0; border-right:0; } .scene-desk .text::after{ right:0; border-left:0; }
+.scene-desk .pager{ margin-top:50px; }
+/* 介入の本文:作品の背景のまま、紙面だけ白い部屋 */
+.kind-intervene main{ background:#fbfcfd; color:#2b3138; margin-top:66px; margin-bottom:110px; padding:36px 48px 40px; }
+.kind-intervene main::before,.kind-intervene main::after{ content:""; position:absolute; left:0; right:0; height:30px; background:url(../img/dv-edge.svg) 0 0 repeat-x; }
+.kind-intervene main::before{ top:-29px; } .kind-intervene main::after{ bottom:-29px; transform:scaleY(-1); background-position:-500px 0; }
+.kind-intervene main > h1,.kind-intervene main > .lead{ color:#2b3138; }
+
+@media (max-width:860px){ .room::before{ background-size:22% 190px,22% 190px,56% 1px,0 0,0 0; height:191px; } }
+@media (max-width:560px){
+ .room::before{ background-size:22% 156px,22% 156px,56% 1px,0 0,0 0; background-position:left top,right top,center 156px,0 0,0 0; }
+ main{ padding:44px 22px 60px; }
+ h1{ font-size:24px; } .entrance h1{ font-size:27px; }
+ .board p{ font-size:16px; } .board{ padding:11px 16px; border-width:5px; }
+ .row-note{ display:block; }
+ .roots{ padding:120px 22px 150px; --h:1000px; background-image:url(../img/dv-roots-sp-head.svg),url(../img/dv-roots-sp-foot.svg); } .roots::before{ background-image:url(../img/dv-roots-sp-mid.svg); } .roots .worlds{ padding-bottom:0; }
+ .slant{ font-size:25px; } .scene-desk .text{ padding:34px 24px; }
+ .worlds{ grid-template-columns:1fr; gap:84px; } .roots .box{ width:86%; } .roots .box:nth-child(even){ margin:0 0 0 auto; }
+ .kind-intervene main{ margin-left:12px; margin-right:12px; padding:40px 22px; }
+}
+
+/* 年齢確認 */
+.age-gate input{ display:block; width:200px; margin:14px auto; padding:4px 8px; text-align:center; font:inherit; color:#14181a; background:#fff; border:1px solid #9aa1a6; }
+.age-gate button{ font:inherit; padding:2px 18px; border:0; background:#14181a; color:#fff; cursor:pointer; outline:1px solid rgba(255,255,255,.6); }
+[hidden]{ display:none !important; }

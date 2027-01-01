@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% if page.category == "dreamverse" %}{% include dv_work.html %}{% else %}
 {% assign chapters = site.chapters | where: "work", page.key | sort: "no" %}
 {% if page.toc_html and page.toc_html != "" %}
 {%- comment -%} 目次HTMLが書かれている作品は、それをそのまま表示 {%- endcomment -%}
@@ -33,4 +34,5 @@ layout: default
 </ul>
 </div>
 <p><a href="{{ '/texts/' | relative_url }}"><strong>TEXTS</strong></a></p>
+{% endif %}
 {% endif %}

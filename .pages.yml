@@ -44,7 +44,24 @@ content:
       - name: body
         label: 本文
         type: text
-        description: 改行と空行はそのまま表示されます。名前を変換したい箇所には ##NAME1## と書いてください
+        description: 改行と空行はそのまま表示されます。名前を変換したい箇所には ##NAME1## と書いてください。ドリームバースでは ##紬## のように名前を囲むと、人ごとに変換できます。本編外の話では【 】だけの行に背景色が付きます
+      - name: kind
+        label: 話の種類（ドリームバース）
+        type: select
+        description: 空欄は本編です。「本編外」は目次の下に分かれて白い部屋になり、「次へ」では通りません。「介入」は本編の途中に付箋で入ります
+        options:
+          values:
+            - { value: main, label: 本編 }
+            - { value: extra, label: 本編外（ゲストブックなど） }
+            - { value: intervene, label: 介入（本編に割り込む話） }
+      - name: group
+        label: 章の名前（スカベンジャーズ）
+        type: string
+        description: 同じ名前の話が、目次で1つの枠にまとまります（例：アジトの日常）
+      - name: board
+        label: 電光掲示板の言葉（ドリームバース・任意）
+        type: string
+        description: ページの上の掲示板に出ます（例：一言と署名、おねがいね:)）
       - name: series
         label: シリーズ（任意）
         type: string
@@ -83,6 +100,7 @@ content:
         options:
           values:
             - { value: long, label: Long }
+            - { value: dreamverse, label: ドリームバース }
             - { value: short, label: short }
             - { value: old, label: OLD }
       - name: genre
@@ -94,7 +112,7 @@ content:
         type: string
         description: Longは作品名の後ろ、shortは作品名の前に出ます（例：グラディオ或いはディーノ（完））
       - name: default_name
-        label: デフォルトの名前（Longのみ）
+        label: デフォルトの名前（Long・ドリームバース）
         type: string
         description: 読者が名前を入力していないときに表示する名前。shortは常に「ナナシ」になります
       - name: order
@@ -105,18 +123,71 @@ content:
         label: 目次ページの紹介文
         type: text
         description: 改行はそのまま表示されます。HTMLタグも使えます
+      - name: partner
+        label: 【ドリームバース】お相手
+        type: string
+      - name: intro
+        label: 【ドリームバース】軽い説明
+        type: string
+        description: 入口で「// お相手、軽い説明」と並びます。夢主の名前は ##フウカ## のように囲みます
+      - name: guestbook
+        label: 【ドリームバース】ゲストブックの言葉
+        type: object
+        list: true
+        fields:
+          - { name: text, label: 言葉, type: string }
+          - { name: name, label: 署名（任意）, type: string }
+      - name: zone
+        label: 【ドリームバース】入口での場所
+        type: select
+        description: 空欄は、糸が広がる真ん中に並びます。本文が1話もない作品は、自動で「準備中」になります
+        options:
+          values:
+            - { value: middle, label: 真ん中（独立した世界） }
+            - { value: top, label: 上（糸でつながる） }
+            - { value: bottom, label: 下（糸でつながる） }
+            - { value: last, label: いちばん下（スカベンジャーズ） }
+      - name: names
+        label: 【ドリームバース】夢主が2人以上のときの名前
+        type: string
+        list: true
+        description: 目次の名前変換の欄になります（例：紬、陽菜）。1人なら空欄で、上の「デフォルトの名前」を使います
+      - name: color_bg
+        label: 【ドリームバース】背景の色
+        type: string
+        description: "例：#171914（窓の色にもなります）"
+      - name: color_text
+        label: 【ドリームバース】文字の色
+        type: string
+        description: "例：#e9e7db"
+      - name: color_accent
+        label: 【ドリームバース】差し色
+        type: string
+        description: "例：#d3ae66"
+      - name: scene
+        label: 【ドリームバース】デザインの型
+        type: select
+        options:
+          values:
+            - { value: plain, label: 標準 }
+            - { value: desk, label: 写真と点線の枠（スカベンジャーズ） }
+      - name: title_lines
+        label: 【ドリームバース】斜めのタイトルの行分け
+        type: string
+        list: true
+        description: "「写真と点線の枠」のときだけ使います（例：スカベン／ジャーズ）"
       - name: header_image
         label: 見出し画像（任意）
         type: image
         description: 目次HTMLの中では __HEADER_IMAGE__ と書いた場所に入ります
       - name: bg_image
-        label: 背景画像（任意・作品専用CSS用）
+        label: 背景画像（任意・作品専用CSSとドリームバース用）
         type: image
-        description: 作品専用CSSの中で url(__BG_IMAGE__) と書いた場所に入ります
+        description: ドリームバースではそのまま背景になります。ほかの作品では、作品専用CSSの中で url(__BG_IMAGE__) と書いた場所に入ります
       - name: custom_css
-        label: 作品専用CSS（任意・Longのみ）
+        label: 作品専用CSS（任意・Longとドリームバース）
         type: code
-        description: 書いた場合、この作品の目次と全話は共通デザインの代わりにこのCSSで表示されます。使えるクラス：目次 .wrp .sec .ft／本文 .wrp .text .ft／名前 .dn
+        description: 書いた場合、この作品の目次と全話は共通デザインの代わりにこのCSSで表示されます。使えるクラス：目次 .wrp .sec .ft／本文 .wrp .text .ft／名前 .dn。ドリームバースでは、共通デザインの上に重ねて使われます（本編外のページには付きません）
         options:
           language: css
       - name: toc_html
@@ -175,6 +246,10 @@ content:
       - name: credits
         label: 素材・リンク表記
         type: text
+      - name: show_dreamverse
+        label: TEXTSにドリームバースのリンクを出す
+        type: boolean
+        description: オフの間はTEXTSに出ません。ページ自体は、URLを知っている人なら開けます
       - name: old_text
         label: OLD欄の文章
         type: text

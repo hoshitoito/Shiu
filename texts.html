@@ -32,7 +32,9 @@ permalink: /texts/
 {% if cat == "long" %}{% if w.note %}<span class="work-note"> ::{{ w.note }}</span>{% endif %}{% endif %}
 </span>
 {% endfor %}
-</div>
+{% if cat == "long" and site.data.site.show_dreamverse %}<p class="genre">MCU / MARVEL</p>
+<span class="work-line"><strong><a href="{{ '/texts/dreamverse/' | relative_url }}">ドリームバース</a></strong><span class="work-note"> ::いくつもの世界と、そのすきまの話</span></span>
+{% endif %}</div>
 {% endfor %}
 
 <div class="section">

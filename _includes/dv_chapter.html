@@ -1,0 +1,32 @@
+{% assign work = site.works | where: "key", page.work | first %}
+{% assign all = site.chapters | where: "work", page.work | sort: "no" %}
+{% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
+{%- for c in all -%}
+{%- assign same = false -%}
+{%- if page.kind == "extra" and c.kind == "extra" -%}{%- assign same = true -%}{%- endif -%}
+{%- if page.kind != "extra" and c.kind != "extra" -%}{%- assign same = true -%}{%- endif -%}
+{%- if same -%}
+{%- if c.url == page.url -%}{%- assign found = true -%}
+{%- elsif found == false -%}{%- assign prev = c -%}
+{%- elsif next == nil -%}{%- assign next = c -%}{%- endif -%}
+{%- endif -%}
+{%- endfor %}
+{% if page.board %}{% include dv_board.html text=page.board %}{% endif %}
+<main data-default-name="{{ work.default_name | default: site.default_dream_name | escape }}">
+{% if work.scene == "desk" and page.kind != "extra" %}{% assign one = page.title | split: "||" %}{% include dv_slant.html lines=one %}
+<p class="links"><a href="{{ work.url | relative_url }}">{{ work.title }}</a>{% if page.kind == "extra" %}<span class="tag">本編外</span>{% elsif page.group %}<i>・</i>{{ page.group }}{% endif %}</p>
+{% else %}<p class="to-dv"><a href="{{ work.url | relative_url }}">{{ work.title }}</a>{% if page.kind == "extra" %}<span class="tag">本編外</span>{% endif %}</p>
+<h1>{{ page.title }}</h1>{% endif %}
+{% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+{% if page.age_gate %}<div class="age-gate" data-gate style="text-align:center;margin:40px auto">
+<p class="age-gate-msg">{{ page.age_gate_message | default: "18歳以上のみ<br>成人済の方は yes と入力してください" }}</p>
+<input type="text" class="age-gate-input" placeholder="yes" autocomplete="off"><button type="button" class="age-gate-btn">入室</button>
+<p class="age-gate-error" hidden>入力が違います</p>
+</div>{% endif %}
+<div class="text"{% if page.age_gate %} hidden data-gated{% endif %}>{% if page.kind == "extra" %}{% assign lines = content | strip | newline_to_br | split: "<br />" %}{% for l in lines %}{% assign t = l | strip %}{% assign a = t | slice: 0 %}{% assign z = t | slice: -1 %}{% if a == "【" and z == "】" %}<span class="msg">{{ t }}</span>{% else %}{{ t }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% else %}{{ content | strip | newline_to_br }}{% endif %}</div>
+<nav class="pager">
+<span>{% if prev %}<a href="{{ prev.url | relative_url }}">前へ</a>{% endif %}</span>
+<a href="{{ work.url | relative_url }}">目次</a>
+<span>{% if next %}<a href="{{ next.url | relative_url }}">次へ</a>{% endif %}</span>
+</nav>
+</main>

@@ -3,7 +3,8 @@
 // 名前が未入力のときは、作品ごとのデフォルト名（data-default-name）を使います。
 (function () {
   var KEY = "shiu-dream-name-1";
-  var MARK = "##NAME1##";
+  var PEOPLE_KEY = "shiu-dream-people"; // 夢主ごとの名前 {"紬":"入力した名前"}
+  var MARK = /##([^#\n]{1,20})##/g;      // ##NAME1## または ##紬## のような印
 
   function getName() {
     try { return (localStorage.getItem(KEY) || "").trim(); } catch (e) { return ""; }
@@ -14,28 +15,54 @@
     } catch (e) {}
   }
 
-  // 本文の ##NAME1## を名前に置き換える
+  function getPeople() {
+    try {
+      var o = JSON.parse(localStorage.getItem(PEOPLE_KEY) || "{}");
+      return o && typeof o === "object" ? o : {};
+    } catch (e) { return {}; }
+  }
+  function setPeople(o) {
+    try {
+      if (Object.keys(o).length) localStorage.setItem(PEOPLE_KEY, JSON.stringify(o));
+      else localStorage.removeItem(PEOPLE_KEY);
+    } catch (e) {}
+  }
+
+  // 印の中の人を、表示する名前にする
+  // @ の後ろは同じ名前の別人を分けるための目印で、画面には出ない（例: ##メイ@hone## → メイ）
+  // 優先順: その人だけの名前 → TEXTSの名前（その作品の夢主だけ・一覧では使わない）→ 元の名前
+  function resolve(who, box) {
+    var main = box.getAttribute("data-default-name") || window.SITE_DEFAULT_DREAM_NAME || "ナナシ";
+    if (who === "NAME1") who = main;
+    var people = getPeople();
+    if (Object.prototype.hasOwnProperty.call(people, who) && people[who]) return people[who];
+    if (who === main && !box.hasAttribute("data-name-list")) return getName() || who.split("@")[0];
+    return who.split("@")[0];
+  }
+
+  // 本文の印を名前に置き換える
   function applyNames() {
-    var saved = getName();
     document.querySelectorAll("[data-default-name]").forEach(function (box) {
-      var name = saved || box.getAttribute("data-default-name") || window.SITE_DEFAULT_DREAM_NAME || "ナナシ";
       // 一度置き換えた箇所
-      box.querySelectorAll("span.dn").forEach(function (s) { s.textContent = name; });
+      box.querySelectorAll("span.dn").forEach(function (s) { s.textContent = resolve(s.getAttribute("data-who"), box); });
       // まだ置き換えていない箇所
       var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
       var targets = [];
       while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue.indexOf(MARK) !== -1) targets.push(walker.currentNode);
+        if (walker.currentNode.nodeValue.indexOf("##") !== -1) targets.push(walker.currentNode);
       }
       targets.forEach(function (node) {
         var parts = node.nodeValue.split(MARK);
         var frag = document.createDocumentFragment();
         parts.forEach(function (part, i) {
-          if (i > 0) {
+          // split は「地の文, 人, 地の文, 人…」の順に並ぶ
+          if (i % 2) {
             var s = document.createElement("span");
             s.className = "dn";
-            s.textContent = name;
+            s.setAttribute("data-who", part);
+            s.textContent = resolve(part, box);
             frag.appendChild(s);
+            return;
           }
           if (part) frag.appendChild(document.createTextNode(part));
         });
@@ -71,8 +98,34 @@
     });
   }
 
+  // 作品の目次にある、夢主ごとの入力欄
+  function setupPeople() {
+    document.querySelectorAll("[data-people-form]").forEach(function (form) {
+      var inputs = form.querySelectorAll("input[data-who]");
+      var status = form.querySelector(".people-status");
+      function fill() {
+        var people = getPeople();
+        inputs.forEach(function (i) { i.value = people[i.getAttribute("data-who")] || ""; });
+      }
+      fill();
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var people = getPeople();
+        inputs.forEach(function (i) {
+          var v = i.value.trim(), who = i.getAttribute("data-who");
+          if (v) people[who] = v; else delete people[who];
+        });
+        setPeople(people);
+        fill();
+        applyNames();
+        status.textContent = "保存しました";
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupForm();
+    setupPeople();
     applyNames();
   });
 })();
